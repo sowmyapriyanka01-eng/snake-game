@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "VT323", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Press Start 2P", system-ui, sans-serif;
+  --font-sans: "VT323", Arial, sans-serif;
+}
+
+@layer utilities {
+  .glitch-bg {
+    background-color: #050505;
+    background-image: 
+      radial-gradient(#222 15%, transparent 16%),
+      radial-gradient(#222 15%, transparent 16%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 4px;
+    color: #00ffff;
+  }
+  
+  .scanlines {
+    position: relative;
+  }
+  .scanlines::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 50;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+  }
+  
+  .glitch-text {
+    position: relative;
+    color: #fff;
+    text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff;
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+  }
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -1px 0 #ff00ff;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+  }
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -1px 0 #00ffff;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+  }
+  
+  .retro-border {
+    border: 4px solid #00ffff;
+    box-shadow: 4px 4px 0 #ff00ff;
+    background: #000;
+  }
+  
+  .btn-retro {
+    background: black;
+    border: 2px solid #00ffff;
+    color: #00ffff;
+    text-transform: uppercase;
+    position: relative;
+    box-shadow: 2px 2px 0 #ff00ff;
+  }
+  .btn-retro:hover {
+    background: #00ffff;
+    color: black;
+    box-shadow: 2px 2px 0 #ff00ff;
+  }
+  
+  .snake-head {
+    background: #ff00ff;
+    box-shadow: -2px -2px 0 #00ffff;
+  }
+  .snake-body {
+    background: #00ffff;
+    box-shadow: 2px 2px 0 #ff00ff;
+  }
+  .food-glitch {
+    background: #fff;
+    border: 2px solid #ff00ff;
+    box-shadow: 0 0 5px #00ffff, inset 0 0 5px #00ffff;
+    animation: glitch-anim-2 0.5s infinite;
+  }
+
+  @keyframes glitch-anim {
+    0% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 2px); }
+    20% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -2px); }
+    40% { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+    60% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+    80% { clip-path: inset(10% 0 70% 0); transform: translate(-2px, 2px); }
+    100% { clip-path: inset(30% 0 50% 0); transform: translate(2px, -2px); }
+  }
+
+  @keyframes glitch-anim-2 {
+    0% { clip-path: inset(10% 0 60% 0); transform: translate(2px, 2px); }
+    20% { clip-path: inset(30% 0 20% 0); transform: translate(-2px, -2px); }
+    40% { clip-path: inset(70% 0 10% 0); transform: translate(2px, 2px); }
+    60% { clip-path: inset(20% 0 50% 0); transform: translate(-2px, -2px); }
+    80% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 2px); }
+    100% { clip-path: inset(5% 0 80% 0); transform: translate(-2px, -2px); }
+  }
+}
